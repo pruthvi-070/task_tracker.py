@@ -1,0 +1,52 @@
+# Command-Line Task Tracker
+
+tasks = []
+
+while True:
+    print("\n--- Task Tracker Menu ---")
+    print("add      - Add a new task")
+    print("view     - View all tasks")
+    print("complete - Mark a task as complete")
+    print("exit     - Exit the program")
+
+    command = input("\nEnter a command: ").lower()
+
+    if command == "add":
+        task = input("Enter the task description: ")
+        tasks.append(task)
+        print("Task added successfully.")
+
+    elif command == "view":
+        if not tasks:
+            print("No tasks available.")
+        else:
+            print("\nYour Tasks:")
+            for index, task in enumerate(tasks, start=1):
+                print(f"{index}. {task}")
+
+    elif command == "complete":
+        if not tasks:
+            print("No tasks to complete.")
+        else:
+            print("\nYour Tasks:")
+            for index, task in enumerate(tasks, start=1):
+                print(f"{index}. {task}")
+
+            choice = input("Enter the task number to complete: ")
+
+            if choice.isdigit():
+                choice = int(choice)
+                if 1 <= choice <= len(tasks):
+                    tasks[choice - 1] = "[x] " + tasks[choice - 1]
+                    print("Task marked as completed.")
+                else:
+                    print("Invalid task number.")
+            else:
+                print("Please enter a valid number.")
+
+    elif command == "exit":
+        print("Goodbye! Thanks for using the Task Tracker.")
+        break
+
+    else:
+        print("Invalid command. Please try again.")
